@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamom AI - Chat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Hamom AI</h2>
+                <button class="icon-btn" id="new-chat-btn"><i class="fa-solid fa-pen-to-square"></i></button>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-item active"><i class="fa-regular fa-message"></i> 현재 대화</div>
+                <div class="menu-item"><i class="fa-solid fa-file-lines"></i> 문서화 도구</div>
+                <div class="menu-item"><i class="fa-solid fa-code"></i> 코드 조각</div>
+            </div>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="User">
+                    <span>이용자님</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+            <header class="chat-header">
+                <button class="icon-btn mobile-menu-btn" id="toggle-sidebar"><i class="fa-solid fa-bars"></i></button>
+                <div class="model-selector">
+                    <span>Gemini / Claude Style</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </header>
+
+            <div class="chat-scroll-area" id="chat-container">
+                <!-- Welcome Screen (Visible only when empty) -->
+                <div class="welcome-screen" id="welcome-screen">
+                    <div class="welcome-avatar">✨</div>
+                    <h1>안녕하세요, 무엇을 도와드릴까요?</h1>
+                    
+                    <div class="suggestion-cards">
+                        <div class="suggestion-card chip">
+                            <i class="fa-solid fa-lightbulb text-pink"></i>
+                            <h4>아이디어 도출</h4>
+                            <p>새로운 모바일 앱 서비스 아이디어 3가지 추천해줘</p>
+                        </div>
+                        <div class="suggestion-card chip">
+                            <i class="fa-solid fa-code text-blue"></i>
+                            <h4>코드 작성</h4>
+                            <p>파이썬으로 웹 스크래핑하는 기본 코드 짜줘</p>
+                        </div>
+                        <div class="suggestion-card chip">
+                            <i class="fa-solid fa-pen-nib text-orange"></i>
+                            <h4>카피라이팅</h4>
+                            <p>프리미엄 카페 오픈 홍보 인스타 게시글 써줘</p>
+                        </div>
+                        <div class="suggestion-card chip">
+                            <i class="fa-solid fa-magnifying-glass-chart text-green"></i>
+                            <h4>요약 및 분석</h4>
+                            <p>마케팅 트렌드 기사를 3줄로 핵심 요약해줘</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chat Messages will append here -->
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <button class="icon-btn attach-btn"><i class="fa-solid fa-paperclip"></i></button>
+                    <textarea id="ai-input" placeholder="여기에 무엇이든 물어보세요... (Shift + Enter로 줄바꿈)" rows="1"></textarea>
+                    <button id="ai-submit" class="submit-btn" disabled><i class="fa-solid fa-arrow-up"></i></button>
+                </div>
+                <div class="input-footer">
+                    AI는 실수를 할 수 있습니다. 중요한 정보는 직접 한번 더 확인해 주시기 바랍니다.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js?v=10"></script>
+</body>
+</html>
